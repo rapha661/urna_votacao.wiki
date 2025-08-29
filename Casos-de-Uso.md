@@ -53,3 +53,15 @@
 | **Fluxo Principal** | 1. O Eleitor digita seu número de CPF no teclado da UEv. <br> 2. O sistema localiza o eleitor em sua lista de votantes autorizados e exibe seus dados (nome/foto) para confirmação. <br> 3. **Início do fluxo incluído "Votar na UEv"**: <br> &nbsp;&nbsp;&nbsp;&nbsp; 3.1. A UEv apresenta a interface para votação do primeiro cargo. <br> &nbsp;&nbsp;&nbsp;&nbsp; 3.2. O Eleitor digita o número de seu candidato e aperta "Confirma". <br> &nbsp;&nbsp;&nbsp;&nbsp; 3.3. O processo se repete para todos os cargos. <br> 4. Ao final, a UEv exibe a mensagem "FIM" e emite um sinal sonoro. <br> 5. O CPF do Eleitor é apagado da lista de pessoas disponíveis para votar, impedindo uma segunda votação   |
 | **Fluxos Alternativos** | **Eleitor não encontrado/não autorizado**: Se o CPF não for encontrado na lista daquela urna, o sistema exibirá uma mensagem de erro e não permitirá o prosseguimento. |
 | **Pós-condições** | O voto é computado de forma sigilosa na UEv e o status do eleitor é atualizado para "votou", impedindo uma nova tentativa. |
+
+---
+# Caso de Uso 5: Verificar Votos
+
+| Campo | Descrição |
+| :--- | :--- |
+| **Caso de Uso** | Verificar Votos |
+| **Atores** | ADM (Administrador) |
+| **Descrição** | Após o encerramento do período de votação, o ADM utiliza o sistema de gerenciamento para consolidar os resultados de todas as UEvs e gerar os relatórios finais. |
+| **Pré-condições** | - O período de votação foi oficialmente encerrado. <br> - O ADM está autenticado no sistema de gerenciamento (UEg). |
+| **Fluxo Principal** | 1. O ADM inicia o procedimento de "Apuração" no sistema. <br> 2. O sistema comanda o encerramento de todas as UEvs e solicita a transmissão dos boletins de urna. <br> 3. Cada UEv envia seu resultado totalizado (votos por candidato, brancos e nulos) de forma segura ao sistema central. <br> 4. O sistema UEg consolida os dados de todas as urnas. <br> 5. O ADM gera os relatórios de resultados (gerais, por UEv, tabelas, gráficos) e a lista de eleitores ausentes. |
+| **Pós-condições** | Os resultados da eleição são apurados e disponibilizados, finalizando o processo eleitoral. |
