@@ -11,12 +11,23 @@
 | **Descrição** | O ADM acessa o sistema de gerenciamento para registrar novos eleitores e candidatos. O sistema também permite estender esta função para modificar dados já existentes. |
 | **Pré-condições** | O ADM deve estar autenticado no sistema de gerenciamento (UEg). |
 | **Fluxo Principal (Cadastro)** | 1. O ADM seleciona a opção para gerenciar cadastros. <br> 2. O ADM escolhe "Adicionar Novo Eleitor" ou "Adicionar Novo Candidato". <br> 3. O sistema apresenta o formulário de cadastro correspondente. <br> 4. O ADM preenche os dados (CPF e nome para eleitor; cargo, nome, número, etc., para candidato). <br> 5. O ADM salva o novo registro. |
-| **Fluxo de Extensão (Modificar)** | **A. Modificar Eleitores e Candidatos**: <br> 1. No menu de gerenciamento, o ADM busca por um eleitor (via CPF) ou candidato (via número/nome) já existente. <br> 2. Ao localizar o registro, o ADM seleciona a opção "Editar". <br> 3. O sistema exibe o formulário com os dados preenchidos. <br> 4. O ADM altera as informações desejadas e salva as modificações. |
 | **Fluxos Alternativos** | **A. Cadastro Duplicado**: Se o ADM tentar cadastrar um eleitor com um CPF já existente, ou um candidato com um número já utilizado para o mesmo cargo, o sistema exibirá uma mensagem de erro informando a duplicidade e não permitirá o registro. |
 | **Pós-condições** | As informações do eleitor ou candidato são criadas ou atualizadas com sucesso no banco de dados do sistema. |
 
 ---
-# Caso de Uso 2: Cadastrar UEv's
+# Caso de Uso 2: Modificar Eleitores e Candidatos
+| Campo | Descrição |
+| :--- | :--- |
+| **Caso de Uso** | Modificar Eleitores e Candidatos |
+| **Atores** | ADM (Administrador) |
+| **Descrição** | O ADM busca por eleitores ou candidatos já registrados no sistema e altera suas informações. |
+| **Pré-condições** | - O ADM deve estar autenticado no sistema de gerenciamento (UEg).<br> - O eleitor ou candidato a ser modificado já deve existir no banco de dados. |
+| **Fluxo Principal** | 1. No menu de gerenciamento, o ADM busca por um eleitor (via CPF) ou candidato (via número/nome) já existente. <br> 2. Ao localizar o registro, o ADM seleciona a opção "Editar". <br> 3. O sistema exibe o formulário com os dados preenchidos. [cite_start]<br> 4. O ADM altera as informações desejadas e salva as modificações. |
+| **Fluxos Alternativos** | **A. Registro não encontrado**: Caso a busca não retorne resultados, o sistema informará ao ADM que o cadastro não foi localizado. |
+| **Pós-condições** | As informações do eleitor ou candidato são atualizadas com sucesso no banco de dados do sistema. |
+
+---
+# Caso de Uso 3: Cadastrar UEv's
 | Campo | Descrição |
 | :--- | :--- |
 | **Caso de Uso** | Cadastrar UEv's |
@@ -29,7 +40,7 @@
 
 ---
 
-# Caso de Uso 3: Preparação para Votação
+# Caso de Uso 4: Preparação para Votação
 | Campo | Descrição |
 | :--- | :--- |
 | **Caso de Uso** | Preparação para Votação |
@@ -41,7 +52,7 @@
 | **Pós-condições** | Todas as UEvs preparadas estão configuradas, com seus dados carregados, e iniciam o período de votação ao mesmo tempo. |
 
 ---
-# Caso de Uso 4: Inserir CPF na Urna
+# Caso de Uso 5: Inserir CPF na Urna
 
 | Campo | Descrição |
 | :--- | :--- |
@@ -55,7 +66,7 @@
 | **Pós-condições** | O voto é computado de forma sigilosa na UEv e o status do eleitor é atualizado para "votou", impedindo uma nova tentativa. |
 
 ---
-# Caso de Uso 5: Verificar Votos
+# Caso de Uso 6: Verificar Votos
 
 | Campo | Descrição |
 | :--- | :--- |
