@@ -7,25 +7,19 @@ direction LR
       cpf: string
       nome: string
       foto: IMG
-      confirmarInscricao()
-      selecionarCandidato()
-      confirmarVoto()
-      corrigirVoto()
-      votarEmBranco()
-      votarNulo()
     }
 
     class Candidato {
-      -cargo: string
-      -nome: string
-      -apelido: string
-      -numero: int
-      -foto: IMG
+      cargo: string
+      nome: string
+      apelido: string
+      numero: int
+      foto: IMG
     }
 
     class ADM {
-      -email: string
-      -senha: string
+      email: string
+      senha: string
       cadastrarEleitor()
       cadastrarCandidato()
       modificarCandidato()
@@ -36,6 +30,7 @@ direction LR
     }
 
     class UEg {
+      Lista de Uev's: int
       totalizarVotos()
       disponibilizarListas()
       apresentarResultado()
@@ -44,10 +39,15 @@ direction LR
     }
     
     class UEv {
-      -localizacao: string
-      -listaEleitores: Eleitor[]
-      +receberVoto()
-      +enviarVotos()
+      localizacao: string
+      listaEleitores: Eleitor[]
+      confirmarInscricao()
+      selecionarCandidato()
+      confirmarVoto()
+      corrigirVoto()
+      votarEmBranco()
+      votarNulo()
+      enviarVotos()
     }
 
     Eleitor "1..*" -- "0..*" Candidato : votaEm
