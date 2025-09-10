@@ -58,15 +58,28 @@
 | :--- | :--- |
 | **Caso de Uso** | Inserir CPF na Urna |
 | **Atores** | Eleitor |
-| **Descrição** | O Eleitor inicia e completa seu processo de votação ao se identificar com o CPF na urna eletrônica. Este processo inclui obrigatoriamente a etapa de registrar os votos. |
-| **Relação de Inclusão** | Este caso de uso **inclui** (`include`) o caso de uso "Votar na UEv". |
-| **Pré-condições** | - A UEv está ativa e em período de votação. <br> - O eleitor ainda não votou. |
-| **Fluxo Principal** | 1. O Eleitor digita seu número de CPF no teclado da UEv. <br> 2. O sistema localiza o eleitor em sua lista de votantes autorizados e exibe seus dados (nome/foto) para confirmação. <br> 3. **Início do fluxo incluído "Votar na UEv"**: <br> &nbsp;&nbsp;&nbsp;&nbsp; 3.1. A UEv apresenta a interface para votação do primeiro cargo. <br> &nbsp;&nbsp;&nbsp;&nbsp; 3.2. O Eleitor digita o número de seu candidato e aperta "Confirma". <br> &nbsp;&nbsp;&nbsp;&nbsp; 3.3. O processo se repete para todos os cargos. <br> 4. Ao final, a UEv exibe a mensagem "FIM" e emite um sinal sonoro. <br> 5. O CPF do Eleitor é apagado da lista de pessoas disponíveis para votar, impedindo uma segunda votação   |
-| **Fluxos Alternativos** | **Eleitor não encontrado/não autorizado**: Se o CPF não for encontrado na lista daquela urna, o sistema exibirá uma mensagem de erro e não permitirá o prosseguimento. |
-| **Pós-condições** | O voto é computado de forma sigilosa na UEv e o status do eleitor é atualizado para "votou", impedindo uma nova tentativa. |
+| **Descrição** | O Eleitor inicia o processo de votação ao se identificar com o CPF na urna eletrônica. Este caso de uso **inclui** obrigatoriamente o fluxo "Votar na UEv". |
+| **Relação de Inclusão** | Inclui o caso de uso "Votar na UEv". |
+| **Pré-condições** | - A UEv está ativa e em período de votação.<br>- O eleitor ainda não votou. |
+| **Fluxo Principal** | 1. O Eleitor digita seu número de CPF no teclado da UEv.<br>2. A UEv localiza o eleitor na lista de votantes autorizados e exibe seus dados (nome/foto) para confirmação.<br>3. O fluxo de votação ("Votar na UEv") será iniciado após a confirmação. |
+| **Fluxos Alternativos** | **Eleitor não autorizado**: Se o CPF não for encontrado na lista de votantes daquela UEv, a urna exibe mensagem de erro e impede o prosseguimento. |
+| **Pós-condições** | O eleitor está autorizado para votar e a UEv inicia o fluxo de votação. |
 
 ---
-# Caso de Uso 6: Verificar Votos
+# Caso de Uso 6: Votar
+
+| Campo | Descrição |
+| :--- | :--- |
+| **Caso de Uso** | Votar na UEv |
+| **Atores** | Eleitor |
+| **Descrição** | O eleitor registra seus votos para todos os cargos disponíveis na urna eletrônica. Este caso de uso é **incluído** pelo caso de uso "Inserir CPF na Urna". |
+| **Pré-condições** | - O eleitor está autenticado na UEv.<br>- O fluxo "Inserir CPF na Urna" já foi realizado. |
+| **Fluxo Principal** | 1. A UEv apresenta a interface para votação do primeiro cargo.<br>2. O Eleitor digita o número do candidato e confirma o voto.<br>3. O processo se repete para todos os cargos.<br>4. Ao final, a UEv exibe a mensagem "FIM" e emite um sinal sonoro.<br>5. O CPF do Eleitor é removido da lista de votantes, impedindo uma nova votação. |
+| **Fluxos Alternativos** | **Erro de votação**: Se houver algum problema no registro do voto, a UEv exibe mensagem de erro e permite tentar novamente. |
+| **Pós-condições** | O voto é computado de forma sigilosa na UEv, e o status do eleitor é atualizado para "votou". |
+
+---
+# Caso de Uso 7: Verificar Votos
 
 | Campo | Descrição |
 | :--- | :--- |
