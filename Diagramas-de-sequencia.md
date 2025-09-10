@@ -122,28 +122,16 @@ sequenceDiagram
 sequenceDiagram
     actor Eleitor as Eleitor
     participant UEv as Urna Eletrônica de Votação
-    participant UEg as Sistema UEg
-    participant DB as Banco de Dados
 
     Eleitor->>UEv: Digitar CPF no teclado
-    UEv->>DB: Validar CPF na lista de eleitores autorizados
-    DB-->>UEv: Retorna dados do eleitor (nome/foto)
+    UEv-->>Eleitor: Validar CPF na lista local de votantes
     
     alt Eleitor autorizado
-        UEv-->>Eleitor: Exibir dados para confirmação
+        UEv-->>Eleitor: Exibir dados do eleitor (nome/foto) para confirmação
         Eleitor->>UEv: Confirmar identidade
-        UEv-->>Eleitor: Início do fluxo "Votar na UEv"
-        
-        loop Para cada cargo
-            UEv-->>Eleitor: Exibir interface de votação
-            Eleitor->>UEv: Digitar número do candidato
-            Eleitor->>UEv: Confirmar voto
-        end
-        
-        UEv-->>Eleitor: Exibir mensagem "FIM" e emitir sinal sonoro
-        UEv->>DB: Atualizar status do eleitor como "votou"
-        DB-->>UEv: Confirmação de atualização
+        UEv-->>Eleitor: Iniciar fluxo "Votar na UEv"
     else Eleitor não autorizado
-        UEv-->>Eleitor: Exibir mensagem de erro
+        UEv-->>Eleitor: Exibir mensagem de erro e impedir votação
     end
+
 ```` 
