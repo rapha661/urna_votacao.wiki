@@ -22,7 +22,7 @@
 | **Atores** | ADM (Administrador) |
 | **Descrição** | O ADM busca por eleitores ou candidatos já registrados no sistema e altera suas informações. |
 | **Pré-condições** | - O ADM deve estar autenticado no sistema de gerenciamento (UEg).<br> - O eleitor ou candidato a ser modificado já deve existir no banco de dados. |
-| **Fluxo Principal** | 1. No menu de gerenciamento, o ADM busca por um eleitor (via CPF) ou candidato (via número/nome) já existente. <br> 2. Ao localizar o registro, o ADM seleciona a opção "Editar". <br> 3. O sistema exibe o formulário com os dados preenchidos. [cite_start]<br> 4. O ADM altera as informações desejadas e salva as modificações. |
+| **Fluxo Principal** | 1. No menu de gerenciamento, o ADM busca por um eleitor (via CPF) ou candidato (via número/nome) já existente. <br> 2. Ao localizar o registro, o ADM seleciona a opção "Editar". <br> 3. O sistema exibe o formulário com os dados preenchidos. <br> 4. O ADM altera as informações desejadas e salva as modificações. |
 | **Fluxos Alternativos** | **A. Registro não encontrado**: Caso a busca não retorne resultados, o sistema informará ao ADM que o cadastro não foi localizado. |
 | **Pós-condições** | As informações do eleitor ou candidato são atualizadas com sucesso no banco de dados do sistema. |
 
