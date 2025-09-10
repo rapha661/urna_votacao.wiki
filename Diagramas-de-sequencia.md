@@ -83,3 +83,67 @@ sequenceDiagram
         UEg-->>ADM: Exibir mensagem de erro
     end
 ```` 
+## Caso de Uso 4
+```mermaid
+sequenceDiagram
+    actor ADM as ADM
+    participant UEg as Sistema UEg
+    participant DB as Banco de Dados
+    participant UEv as Urna Eletrônica de Votação
+
+    ADM->>UEg: Acessar área de "Preparação de Urnas"
+    UEg-->>ADM: Exibe opções de UEvs disponíveis
+
+    ADM->>UEg: Selecionar grupo de UEvs (até 100)
+    UEg->>DB: Consultar informações das UEvs selecionadas
+    DB-->>UEg: Retorna dados das UEvs
+    UEg-->>ADM: Confirma seleção das UEvs
+
+    loop Para cada UEv selecionada
+        ADM->>UEg: Associar lista de eleitores (CPF)
+        UEg->>DB: Validar eleitores e dados
+        DB-->>UEg: Confirmação
+    end
+
+    ADM->>UEg: Comandar "Carga de Dados em Lote"
+    UEg->>UEv: Enviar pacotes de dados individuais para cada urna
+    loop Monitoramento
+        UEv-->>UEg: Status de carga de cada UEv
+    end
+    UEg-->>ADM: Confirmação de todas UEvs carregadas
+
+    ADM->>UEg: Comando "Iniciar Votação"
+    UEg->>UEv: Ativar votação simultaneamente em todas as UEvs
+    UEv-->>UEg: Confirmação de ativação
+    UEg-->>ADM: Mensagem "Votação iniciada com sucesso"
+````
+## Caso de uso 5
+```mermaid
+sequenceDiagram
+    actor Eleitor as Eleitor
+    participant UEv as Urna Eletrônica de Votação
+    participant UEg as Sistema UEg
+    participant DB as Banco de Dados
+
+    Eleitor->>UEv: Digitar CPF no teclado
+    UEv->>DB: Validar CPF na lista de eleitores autorizados
+    DB-->>UEv: Retorna dados do eleitor (nome/foto)
+    
+    alt Eleitor autorizado
+        UEv-->>Eleitor: Exibir dados para confirmação
+        Eleitor->>UEv: Confirmar identidade
+        UEv-->>Eleitor: Início do fluxo "Votar na UEv"
+        
+        loop Para cada cargo
+            UEv-->>Eleitor: Exibir interface de votação
+            Eleitor->>UEv: Digitar número do candidato
+            Eleitor->>UEv: Confirmar voto
+        end
+        
+        UEv-->>Eleitor: Exibir mensagem "FIM" e emitir sinal sonoro
+        UEv->>DB: Atualizar status do eleitor como "votou"
+        DB-->>UEv: Confirmação de atualização
+    else Eleitor não autorizado
+        UEv-->>Eleitor: Exibir mensagem de erro
+    end
+```` 
