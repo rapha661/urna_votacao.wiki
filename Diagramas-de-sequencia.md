@@ -161,3 +161,20 @@ sequenceDiagram
     UEg-->>UEv: Confirmação de gravação
     UEv->>UEv: Atualizar status do eleitor como "votou" na lista local
 ```` 
+
+# Caso de Uso 7
+```mermaid
+sequenceDiagram
+    actor ADM as ADM
+    participant UEg as Sistema UEg
+    participant UEv as Urna Eletrônica de Votação
+    participant DB as Banco de Dados
+
+    ADM->>UEg: Iniciar apuração
+    UEg->>UEv: Solicitar boletim de urna
+    loop Para cada UEv
+        UEv->>UEg: Enviar resultados (votos por candidato, brancos e nulos)
+    end
+    UEg->>DB: Gravar/atualizar resultados no banco de dados
+    UEg-->>ADM: Consolidar dados e gerar relatórios (geral, por UEv, gráficos, lista de ausentes)
+````
