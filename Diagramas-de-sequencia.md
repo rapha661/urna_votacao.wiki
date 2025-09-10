@@ -135,3 +135,4 @@ sequenceDiagram
     end
 
 ```` 
+##Caso de uso 6
