@@ -71,12 +71,14 @@
 | Campo | Descrição |
 | :--- | :--- |
 | **Caso de Uso** | Votar na UEv |
-| **Atores** | Eleitor |
-| **Descrição** | O eleitor registra seus votos para todos os cargos disponíveis na urna eletrônica. Este caso de uso é **incluído** pelo caso de uso "Inserir CPF na Urna". |
-| **Pré-condições** | - O eleitor está autenticado na UEv.<br>- O fluxo "Inserir CPF na Urna" já foi realizado. |
-| **Fluxo Principal** | 1. A UEv apresenta a interface para votação do primeiro cargo.<br>2. O Eleitor digita o número do candidato e confirma o voto.<br>3. O processo se repete para todos os cargos.<br>4. Ao final, a UEv exibe a mensagem "FIM" e emite um sinal sonoro.<br>5. O CPF do Eleitor é removido da lista de votantes, impedindo uma nova votação. |
-| **Fluxos Alternativos** | **Erro de votação**: Se houver algum problema no registro do voto, a UEv exibe mensagem de erro e permite tentar novamente. |
-| **Pós-condições** | O voto é computado de forma sigilosa na UEv, e o status do eleitor é atualizado para "votou". |
+| **Atores** | Eleitor, UEg (Sistema de Gerenciamento) |
+| **Descrição** | O eleitor registra seus votos para todos os cargos disponíveis na urna eletrônica. Este caso de uso é **incluído** pelo caso de uso "Inserir CPF na UEv". Inclui opções de voto em branco, nulo e envio de resultados para o sistema central. |
+| **Pré-condições** | - O eleitor está autenticado na UEv.<br>- O fluxo "Inserir CPF na UEv" já foi realizado.<br>- A UEv está conectada à UEg para envio de dados. |
+| **Fluxo Principal** | 1. A UEv apresenta a interface para votação do primeiro cargo.<br>2. O Eleitor escolhe uma das opções: votar normalmente, votar em branco ou votar nulo.<br>3. O Eleitor confirma o voto.<br>4. O processo se repete para todos os cargos.<br>5. Ao final da votação, a UEv exibe a mensagem "FIM" e emite sinal sonoro.<br>6. A UEv envia os resultados individuais de cada voto para o sistema UEg.<br>7. A UEg consolida os resultados e grava no banco de dados.<br>8. O CPF do Eleitor é removido da lista de votantes, impedindo uma nova votação. |
+| **Fluxos Alternativos** | **Erro de votação**: Se houver algum problema no registro do voto, a UEv exibe mensagem de erro e permite tentar novamente.<br>**Eleitor não autorizado**: Se o CPF não estiver autorizado, a UEv exibe mensagem de erro e impede a votação. |
+| **Pós-condições** | - O voto é computado de forma sigilosa na UEv.<br>- O status do eleitor é atualizado para "votou".<br>- Os resultados são enviados à UEg e gravados no banco de dados. |
+
+
 
 ---
 # Caso de Uso 7: Verificar Votos
