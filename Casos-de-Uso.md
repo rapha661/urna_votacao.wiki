@@ -1,6 +1,6 @@
 # Casos de Uso:
 
-![Imagem_Casos_de_uso](https://github.com/rapha661/urna_votacao/blob/main/Diagramas_e_Fluxogramas/CasosDeUso.png)
+![Imagem_Casos_de_uso](https://github.com/rapha661/urna_votacao/blob/main/Diagramas_e_Fluxogramas/CasosDeUso_v2.png)
 --------------------------------------------------------
 
 # Caso de Uso 1: Cadastrar Eleitores e Candidatos
