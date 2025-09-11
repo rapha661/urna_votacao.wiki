@@ -51,37 +51,24 @@
 | **Fluxo Principal** | 1. O ADM acessa a área de "Preparação de Urnas" do pleito. <br> 2. O ADM seleciona o grupo de UEvs a serem preparadas (até 100). <br> 3. Para cada UEv selecionada, o ADM associa a respectiva lista de eleitores (por CPF). <br> 4. O ADM comanda a "Carga de Dados em Lote". O sistema compila os pacotes de dados individuais para cada urna. <br> 5. As UEvs físicas são conectadas, se autenticam e recebem seus respectivos pacotes de dados. O sistema monitora o status de carga de cada uma. <br> 6. Após o sistema confirmar que todas as urnas do lote foram carregadas com sucesso, o ADM envia um único comando de "Iniciar Votação". <br> 7. O comando é distribuído e ativa a votação simultaneamente em todas as UEvs preparadas. |
 | **Pós-condições** | Todas as UEvs preparadas estão configuradas, com seus dados carregados, e iniciam o período de votação ao mesmo tempo. |
 
----
-# Caso de Uso 5: Inserir CPF na Urna
-
-| Campo | Descrição |
-| :--- | :--- |
-| **Caso de Uso** | Inserir CPF na Urna |
-| **Atores** | Eleitor |
-| **Descrição** | O Eleitor inicia o processo de votação ao se identificar com o CPF na urna eletrônica. Este caso de uso **inclui** obrigatoriamente o fluxo "Votar na UEv". |
-| **Relação de Inclusão** | Inclui o caso de uso "Votar na UEv". |
-| **Pré-condições** | - A UEv está ativa e em período de votação.<br>- O eleitor ainda não votou. |
-| **Fluxo Principal** | 1. O Eleitor digita seu número de CPF no teclado da UEv.<br>2. A UEv localiza o eleitor na lista de votantes autorizados e exibe seus dados (nome/foto) para confirmação.<br>3. O fluxo de votação ("Votar na UEv") será iniciado após a confirmação. |
-| **Fluxos Alternativos** | **Eleitor não autorizado**: Se o CPF não for encontrado na lista de votantes daquela UEv, a urna exibe mensagem de erro e impede o prosseguimento. |
-| **Pós-condições** | O eleitor está autorizado para votar e a UEv inicia o fluxo de votação. |
 
 ---
-# Caso de Uso 6: Votar
+# Caso de Uso 5: Votar
 
 | Campo | Descrição |
 | :--- | :--- |
 | **Caso de Uso** | Votar na UEv |
 | **Atores** | Eleitor, UEg (Sistema de Gerenciamento) |
-| **Descrição** | O eleitor registra seus votos para todos os cargos disponíveis na urna eletrônica. Este caso de uso é **incluído** pelo caso de uso "Inserir CPF na UEv". Inclui opções de voto normal, branco, nulo e envio de resultados para o sistema central. Durante a sessão, o eleitor pode voltar a cargos já votados e alterar suas escolhas antes de finalizar a votação. |
-| **Pré-condições** | - O eleitor está autenticado na UEv.<br>- O fluxo "Inserir CPF na UEv" já foi realizado.<br>- A UEv está conectada à UEg para envio de dados. |
-| **Fluxo Principal** | 1. A UEv apresenta a interface para votação do primeiro cargo.<br>2. O Eleitor escolhe uma das opções: votar normalmente, votar em branco ou votar nulo.<br>3. O Eleitor confirma o voto.<br>4. O processo se repete para todos os cargos.<br>5. Durante a sessão, o Eleitor pode voltar a cargos já votados e alterar seus votos; a UEv atualiza os votos temporariamente.<br>6. Ao final da votação, a UEv exibe a mensagem "FIM" e emite sinal sonoro.<br>7. A UEv envia os resultados da votação para o sistema UEg.<br>8. O UEg consolida os resultados e grava no banco de dados.<br>9. A UEv atualiza o status do eleitor como "votou" na lista local. |
+| **Descrição** | O eleitor inicia a votação se identificando com o CPF na urna eletrônica e, em seguida, registra seus votos para todos os cargos disponíveis. O processo inclui opções de voto normal, branco, nulo e envio de resultados para o sistema central. Durante a sessão, o eleitor pode revisar e alterar suas escolhas antes de finalizar. |
+| **Pré-condições** | - A UEv está ativa e em período de votação.<br>- O eleitor ainda não votou. <br>- A UEv está conectada à UEg para envio de dados. |
+| **Fluxo Principal** | 1. O Eleitor digita seu número de CPF no teclado da UEv.<br> 2. A UEv verifica o CPF na lista de votantes autorizados.<br> 3. Se autorizado, a UEv exibe os dados do eleitor (nome/foto) para confirmação.<br> 4. Confirmada a identidade, a UEv apresenta a interface de votação para o primeiro cargo.<br> 5. O Eleitor escolhe uma das opções: votar normalmente, votar em branco ou votar nulo.<br> 6. O Eleitor confirma o voto.<br> 7. O processo se repete para todos os cargos disponíveis. <br> 8. Durante a sessão, o Eleitor pode voltar a cargos já votados e alterar suas escolhas.<br> 9. Ao final, a UEv exibe a mensagem "FIM" e emite sinal sonoro. <br> 10. A UEv envia os resultados da votação para o sistema UEg. <br> 11. O UEg consolida os resultados e grava no banco de dados. <br> 12. A UEv atualiza o status do eleitor como "votou" na lista local. |
 | **Fluxos Alternativos** | **Erro de votação**: Se houver algum problema no registro do voto, a UEv exibe mensagem de erro e permite tentar novamente.<br>**Eleitor não autorizado**: Se o CPF não estiver autorizado, a UEv exibe mensagem de erro e impede a votação. |
 | **Pós-condições** | - O voto é computado de forma sigilosa na UEv.<br>- O status do eleitor é atualizado para "votou".<br>- Os resultados são enviados à UEg e gravados no banco de dados. |
 
 
 
 ---
-# Caso de Uso 7: Verificar Votos
+# Caso de Uso 6: Verificar Votos
 
 | Campo | Descrição |
 | :--- | :--- |
