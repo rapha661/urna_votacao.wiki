@@ -59,7 +59,7 @@ sequenceDiagram
     end
 
 ```` 
-# Caso de Uso 3: Cadastrar UEv's
+## Caso de Uso 3: Cadastrar UEv's
 ```mermaid
 sequenceDiagram
     actor ADM as ADM
@@ -117,7 +117,7 @@ sequenceDiagram
     UEv-->>UEg: Confirmação de ativação
     UEg-->>ADM: Mensagem "Votação iniciada com sucesso"
 ````
-# Caso de Uso 5: Votar
+## Caso de Uso 5: Votar
 ```mermaid
 sequenceDiagram
     actor Eleitor as Eleitor
@@ -159,7 +159,7 @@ sequenceDiagram
 
 ````
 
-# Caso de Uso 6: Verificar Votos
+## Caso de Uso 6: Verificar Votos
 ```mermaid
 sequenceDiagram
     actor ADM as ADM
