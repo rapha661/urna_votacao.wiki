@@ -1,4 +1,4 @@
-## Caso de Uso 1
+## Caso de Uso 1: Cadastrar Eleitores e Candidatos
 
 ```mermaid
 sequenceDiagram
@@ -25,7 +25,7 @@ sequenceDiagram
     end
 ````
 
-## Caso de uso 2
+## Caso de uso 2: Modificar Eleitores e Candidatos
 
 ```mermaid
 sequenceDiagram
@@ -59,7 +59,7 @@ sequenceDiagram
     end
 
 ```` 
-# Caso de Uso 3
+# Caso de Uso 3: Cadastrar UEv's
 ```mermaid
 sequenceDiagram
     actor ADM as ADM
@@ -83,7 +83,7 @@ sequenceDiagram
         UEg-->>ADM: Exibir mensagem de erro
     end
 ```` 
-## Caso de Uso 4
+## Caso de Uso 4: Preparação para Votação
 ```mermaid
 sequenceDiagram
     actor ADM as ADM
@@ -117,26 +117,7 @@ sequenceDiagram
     UEv-->>UEg: Confirmação de ativação
     UEg-->>ADM: Mensagem "Votação iniciada com sucesso"
 ````
-## Caso de uso 5
-```mermaid
-sequenceDiagram
-    actor Eleitor as Eleitor
-    participant UEv as Urna Eletrônica de Votação
-
-    Eleitor->>UEv: Digitar CPF no teclado
-    UEv-->>Eleitor: Validar CPF na lista local de votantes
-    
-    alt Eleitor autorizado
-        UEv-->>Eleitor: Exibir dados do eleitor (nome/foto) para confirmação
-        Eleitor->>UEv: Confirmar identidade
-        UEv-->>Eleitor: Iniciar fluxo "Votar na UEv"
-    else Eleitor não autorizado
-        UEv-->>Eleitor: Exibir mensagem de erro e impedir votação
-    end
-
-```` 
-## Caso de uso 6
-
+# Caso de Uso 5: Votar
 ```mermaid
 sequenceDiagram
     actor Eleitor as Eleitor
@@ -144,25 +125,41 @@ sequenceDiagram
     participant UEg as Sistema UEg
     participant DB as Banco de Dados
 
-    UEv-->>Eleitor: Exibir interface do primeiro cargo
-    loop Para cada cargo até finalizar a sessão
-        Eleitor->>UEv: Escolher voto (candidato / branco / nulo)
-        Eleitor->>UEv: Confirmar voto
-        UEv-->>Eleitor: Exibir próximo cargo
-        alt Deseja alterar voto
-            Eleitor->>UEv: Voltar a cargo anterior e alterar voto
-            UEv-->>Eleitor: Atualizar escolha temporária
+    %% Etapa de identificação do eleitor (inserção do CPF)
+    Eleitor->>UEv: Digitar CPF na urna
+    UEv-->>Eleitor: Validar CPF na lista local de votantes
+
+    alt Eleitor autorizado
+        UEv-->>Eleitor: Exibir dados do eleitor (nome/foto) para confirmação
+        Eleitor->>UEv: Confirmar identidade
+        UEv-->>Eleitor: Iniciar fluxo de votação
+
+        %% Etapa de votação
+        UEv-->>Eleitor: Exibir interface do primeiro cargo
+        loop Para cada cargo até finalizar a sessão
+            Eleitor->>UEv: Escolher voto (candidato / branco / nulo)
+            Eleitor->>UEv: Confirmar voto
+            UEv-->>Eleitor: Exibir próximo cargo
+            alt Deseja alterar voto
+                Eleitor->>UEv: Voltar a cargo anterior e alterar voto
+                UEv-->>Eleitor: Atualizar escolha temporária
+            end
         end
+
+        UEv-->>Eleitor: Exibir mensagem "FIM" e emitir sinal sonoro
+        UEv->>UEg: Enviar resultados da votação
+        UEg->>DB: Gravar votos no banco de dados
+        UEg-->>UEv: Confirmação de gravação
+        UEv->>UEv: Atualizar status do eleitor como "votou" na lista local
+
+    else Eleitor não autorizado
+        UEv-->>Eleitor: Exibir mensagem de erro e impedir votação
     end
 
-    UEv-->>Eleitor: Exibir mensagem "FIM" e emitir sinal sonoro
-    UEv->>UEg: Enviar resultados da votação
-    UEg->>DB: Gravar votos no banco de dados
-    UEg-->>UEv: Confirmação de gravação
-    UEv->>UEv: Atualizar status do eleitor como "votou" na lista local
-```` 
 
-# Caso de Uso 7
+````
+
+# Caso de Uso 6: Verificar Votos
 ```mermaid
 sequenceDiagram
     actor ADM as ADM
