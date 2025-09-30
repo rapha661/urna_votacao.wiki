@@ -4,42 +4,51 @@
 classDiagram
 direction LR
 
-
     class ADM {
-      email: string
-      senha: string
-      cadastrarEleitor()
-      cadastrarCandidato()
-      modificarCandidato()
-      modificarEleitor()
-      cadastrarUEvs()
-      alocarEleitores()
-      verificarVotos()
+        email: string
+        senha: string
+        cadastrarEleitor()
+        cadastrarCandidato()
+        modificarCandidato()
+        modificarEleitor()
+        cadastrarUEvs()
+        iniciarPreparacaoUrnas()
+        comandarCargaDados()
+        comandarInicioVotacao()
+        iniciarApuracao()
+        solicitarRelatorios()
     }
 
     class UEg {
-      Lista de Uev's: int
-      totalizarVotos()
-      disponibilizarListas()
-      apresentarResultado()
-      enviarDadosParaUEvs()
-      iniciarVotacao()
+        listaUEvs: UEv[]
+        gerenciarCadastros()
+        buscarCadastro(criterio)
+        prepararUrnas()
+        iniciarVotacaoGeral()
+        iniciarApuracao()
+        receberBoletim(boletim)
+        consolidarResultados()
+        gerarRelatorioApuracao()
+        receberConfirmacaoUEv(status)
+        receberVotosDeUEv(dados)
     }
     
     class UEv {
-      localizacao: string
-      listaEleitores: Eleitor[]
-      listaCandidatos: Candidatos[]
-      confirmarInscricao()
-      selecionarCandidato()
-      confirmarVoto()
-      corrigirVoto()
-      votarEmBranco()
-      votarNulo()
-      enviarVotos()
+        localizacao: string
+        listaEleitores: Eleitor[]
+        listaCandidatos: Candidato[]
+        receberCargaDeDados(dados)
+        iniciarVotacao()
+        validarEleitor(cpf)
+        receberDigitos(digitos)
+        confirmarVoto()
+        corrigirVoto()
+        votarEmBranco()
+        encerrarVotacao()
+        transmitirBoletim()
+        enviarConfirmacao(status)
     }
 
-
-    ADM "1..*" -- "1..*" UEg : gerencia
-    UEg "1..*" -- "1..*" UEv : gerencia
-
+ ADM "1..*" -- "1" UEg : gerencia
+    UEg "1" -- "1..*" UEv : gerencia
+   
