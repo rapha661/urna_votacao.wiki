@@ -29,6 +29,7 @@ direction LR
     class UEv {
       localizacao: string
       listaEleitores: Eleitor[]
+      listaCandidatos: Candidatos[]
       confirmarInscricao()
       selecionarCandidato()
       confirmarVoto()
