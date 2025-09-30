@@ -2,116 +2,258 @@
 
 ```mermaid
 sequenceDiagram
-    actor ADM as ADM
+    participant ADM as ADM
     participant UEg as Sistema UEg
 
-    ADM->>UEg: Selecionar "Gerenciar Cadastros"
+    activate ADM
+    ADM->>+UEg: Seleciona "Gerenciar Cadastros"
+    deactivate ADM
     UEg-->>ADM: Exibe opções de cadastro
+    deactivate UEg
 
-    ADM->>UEg: Escolher "Cadastrar Eleitor" ou "Cadastrar Candidato"
+    activate ADM
+    ADM->>+UEg: Escolhe "Cadastrar Eleitor" ou "Cadastrar Candidato"
+    deactivate ADM
     UEg-->>ADM: Exibe formulário de cadastro
+    deactivate UEg
 
-    ADM->>UEg: Preencher dados (CPF/Nome ou Cargo/Nome/Apelido/Número/Foto)
-    UEg->>UEg: Validar duplicidade (CPF ou Número)
+    activate ADM
+    ADM->>+UEg: Preenche dados (CPF/Nome ou Cargo/Nome/Apelido/Número/Foto)
+    deactivate ADM
+    UEg->>UEg: Valida duplicidade (CPF ou Número)
+
     alt Dados válidos
-        UEg->>UEg: Gravar novo cadastro
+        UEg->>UEg: Grava novo cadastro
         UEg-->>ADM: Mensagem de sucesso
     else Dados inválidos ou duplicados
         UEg-->>ADM: Exibe mensagem de erro
     end
+    deactivate UEg
+
 ````
 
 ## Caso de uso 2: Modificar Eleitores e Candidatos
 
 ```mermaid
 sequenceDiagram
-    actor ADM as ADM
+    participant ADM as ADM
     participant UEg as Sistema UEg
 
-    ADM->>UEg: Selecionar "Gerenciar Cadastros"
+    %% Seleção de gerenciamento
+    activate ADM
+    ADM->>+UEg: Seleciona "Gerenciar Cadastros"
+    deactivate ADM
     UEg-->>ADM: Exibe opções de cadastro
+    deactivate UEg
 
-    ADM->>UEg: Escolher "Modificar Eleitor" ou "Modificar Candidato"
+    %% Escolha de modificar
+    activate ADM
+    ADM->>+UEg: Escolhe "Modificar Eleitor" ou "Modificar Candidato"
+    deactivate ADM
     UEg-->>ADM: Solicita critério de busca (CPF/Número/Nome)
+    deactivate UEg
 
-    ADM->>UEg: Informar critério de busca
+    %% Informar critério de busca
+    activate ADM
+    ADM->>+UEg: Informa critério de busca
+    deactivate ADM
+    activate UEg
     UEg->>UEg: Buscar registro correspondente
-    
+    UEg-->>ADM: Resultado da busca
+    deactivate UEg
+
+    %% Resultado da busca
     alt Registro encontrado
-        UEg-->>ADM: Exibe formulário com dados preenchidos
-        ADM->>UEg: Alterar dados e salvar modificações
-        UEg->>UEg: Validar e atualizar registro
+        activate ADM
+        ADM->>+UEg: Alterar dados e salvar modificações
+        deactivate ADM
+        activate UEg
+        UEg->>UEg: Valida e atualiza registro
         UEg-->>ADM: Mensagem de sucesso
+        deactivate UEg
     else Registro não encontrado
+        activate UEg
         UEg-->>ADM: Exibe mensagem de erro (registro não localizado)
+        deactivate UEg
     end
+
 
 ```` 
 ## Caso de Uso 3: Cadastrar UEv's
 ```mermaid
 sequenceDiagram
-    actor ADM as ADM
+    participant ADM as ADM
     participant UEg as Sistema UEg
 
-    ADM->>UEg: Acessar função de gerenciamento de UEv's
+    %% 1. ADM acessa a função de gerenciamento
+    activate ADM
+    ADM->>+UEg: Acessar função de gerenciamento de UEv's
+    deactivate ADM
     UEg-->>ADM: Exibe interface de gerenciamento
+    deactivate UEg
 
-    ADM->>UEg: Selecionar "Registrar Nova UEv"
+    %% 2. ADM seleciona a opção de registro
+    activate ADM
+    ADM->>+UEg: Selecionar "Registrar Nova UEv"
+    deactivate ADM
     UEg-->>ADM: Solicita informações de identificação
+    deactivate UEg
 
-    ADM->>UEg: Preencher dados (e.g., número de série)
+    %% 3. ADM preenche os dados e sistema valida
+    activate ADM
+    ADM->>+UEg: Preencher dados (e.g., número de série)
+    deactivate ADM
+    
     UEg->>UEg: Validar unicidade dos dados e criar registro
+    
     alt Dados válidos
         UEg-->>ADM: Mensagem de sucesso (UEv registrada)
     else Dados inválidos ou já existentes
         UEg-->>ADM: Exibe mensagem de erro
     end
+    
+    deactivate UEg
 ```` 
 ## Caso de Uso 4: Preparação para Votação
 ```mermaid
 sequenceDiagram
-    actor ADM as ADM
+    participant ADM as ADM
     participant UEg as Sistema UEg
     participant UEv as UEv
 
-    ADM->>UEg: Acessar "Preparação de Urnas"
+    title Preparação de Urnas pelo ADM
+
+    %% 1. ADM acessa a tela de preparação
+    activate ADM
+    ADM->>+UEg: Acessar "Preparação de Urnas"
+    deactivate ADM
     UEg-->>ADM: Exibe lista de UEvs cadastradas
+    deactivate UEg
 
-    ADM->>UEg: Selecionar UEvs e listas de eleitores
+    %% 2. ADM seleciona as urnas e listas
+    activate ADM
+    ADM->>+UEg: Selecionar UEvs e listas de eleitores
+    deactivate ADM
     UEg-->>ADM: Confirmação da seleção
+    deactivate UEg
 
-    ADM->>UEg: Comandar "Carga de Dados em Lote"
-    UEg->>UEv: Enviar pacotes de dados
-    Note over UEv: Recebe dados e configura-se internamente
-    UEv-->>UEg: Confirmação de recebimento e status
+    %% 3. ADM comanda a carga de dados
+    activate ADM
+    ADM->>+UEg: Comandar "Carga de Dados em Lote"
+    deactivate ADM
+    
+    Note over UEg: UEg orquestra o envio para as UEvs selecionadas.
+    UEg->>+UEv: Enviar pacotes de dados
+    Note over UEv: Recebe dados e configura-se internamente.
+    UEv-->>-UEg: Confirmação de recebimento e status
+    
     UEg-->>ADM: Mensagem de "Carga de dados concluída"
+    deactivate UEg
 
-    ADM->>UEg: Comandar "Iniciar Votação"
-    UEg->>UEv: Enviar comando de ativação
-    Note over UEv: Inicia o período de votação
-    UEv-->>UEg: Confirmação de ativação
+    %% 4. ADM comanda o início da votação
+    activate ADM
+    ADM->>+UEg: Comandar "Iniciar Votação"
+    deactivate ADM
+
+    Note over UEg: UEg envia o comando de ativação para as UEvs.
+    UEg->>+UEv: Enviar comando de ativação
+    Note over UEv: Inicia o período de votação.
+    UEv-->>-UEg: Confirmação de ativação
+
     UEg-->>ADM: Mensagem de "Votação iniciada"
+    deactivate UEg
 ````
 ## Caso de Uso 5: Votar
 ```mermaid
 sequenceDiagram
-    actor Eleitor as Eleitor
+    actor Eleitor
     participant UEv as UEv
-    participant UEg as Sistema UEg
+    participant UEg as UEg
 
-    Eleitor->>UEv: Digitar CPF
-    UEv->>UEv: Validar CPF
+    title Processo de Votação (v5 Refinado com Activation Box)
+
+    %% 1. Eleitor se identifica
+    activate Eleitor
+    Eleitor->>+UEv: Digita o CPF para se identificar
+    deactivate Eleitor
+    activate UEv
+    Note over UEv: Valida o CPF na lista de eleitores local<br/>Verifica se o eleitor está habilitado e ainda não votou.
+
+    %% 2. Eleitor autorizado
     alt Eleitor Autorizado
-        UEv-->>Eleitor: Exibir interface de votação
-        Eleitor->>UEv: Votar para cada cargo
-        Note over UEv: Armazena votos temporariamente
-        Eleitor->>UEv: Finalizar votação
-        UEv-->>Eleitor: Exibir "FIM"
-        UEv->>UEg: Enviar resultados e status do eleitor
-        UEg->>UEg: Gravar voto e atualizar status do eleitor
-        UEg-->>UEv: Confirmação de recebimento
+        UEv-->>+Eleitor: Exibe "Eleitor Habilitado" e libera interface de votação
+        deactivate UEv
+
+        %% Loop de votação
+        loop Para cada cargo na eleição
+            activate UEv
+            UEv-->>+Eleitor: Exibe a tela para o cargo atual (ex: Presidente)
+            deactivate UEv
+
+            activate Eleitor
+            Eleitor->>+UEv: Digita os números do candidato
+            deactivate Eleitor
+
+            alt Número corresponde a candidato válido
+                activate UEv
+                Note over UEv: Busca dados do candidato (nome, foto, partido)
+                UEv-->>+Eleitor: Exibe os dados do candidato
+                deactivate UEv
+            else Número não corresponde a candidato (voto nulo)
+                activate UEv
+                UEv-->>+Eleitor: Exibe "NÚMERO ERRADO" e opção de confirmar voto nulo
+                deactivate UEv
+            end
+
+            activate Eleitor
+            Eleitor->>+UEv: Avalia os dados e decide
+            deactivate Eleitor
+
+            %% Ações opcionais do eleitor
+            opt Ações do Eleitor
+                activate UEv
+                Eleitor->>+UEv: Pressiona [CONFIRMA]
+                Note over UEv: Armazena o voto para o cargo atual
+                deactivate UEv
+
+                activate UEv
+                Eleitor->>+UEv: Pressiona [CORRIGE]
+                Note over UEv: Limpa os números digitados
+                UEv-->>+Eleitor: Retorna à tela do cargo atual
+                deactivate UEv
+
+                activate UEv
+                Eleitor->>+UEv: Pressiona [BRANCO] e [CONFIRMA]
+                Note over UEv: Armazena o Voto em Branco
+                deactivate UEv
+            end
+
+            activate UEv
+            UEv-->>+Eleitor: Toca som de confirmação e avança
+            deactivate UEv
+        end
+
+        %% Finalização
+        activate UEv
+        UEv-->>+Eleitor: Exibe "FIM" e emite sinal sonoro longo
+        Note over UEv: Consolida, criptografa e armazena os votos do eleitor
+        deactivate UEv
+
+        %% Envio para UEg
+        activate UEv
+        UEv->>+UEg: Envia os dados da votação
+        deactivate UEv
+
+        activate UEg
+        UEg->>UEg: Armazena os votos por eleitor
+        UEg-->>+UEv: Confirma recebimento
+        deactivate UEg
+        deactivate UEv
+
     else Eleitor Não Autorizado
-        UEv-->>Eleitor: Exibir mensagem de erro
+        activate UEv
+        UEv-->>+Eleitor: Exibe mensagem de erro (ex: "Eleitor já votou")
+        deactivate UEv
     end
 
 
