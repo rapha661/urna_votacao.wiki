@@ -170,8 +170,6 @@ sequenceDiagram
     participant UEv as UEv
     participant UEg as UEg
 
-    title Processo de Votação (v5 Refinado com Activation Box)
-
     %% 1. Eleitor se identifica
     activate Eleitor
     Eleitor->>+UEv: Digita o CPF para se identificar
@@ -262,18 +260,34 @@ sequenceDiagram
 ## Caso de Uso 6: Verificar Votos
 ```mermaid
 sequenceDiagram
-    actor ADM as ADM
+    participant ADM as ADM
     participant UEg as Sistema UEg
     participant UEv as UEv
 
+    %% 1. ADM inicia o processo de apuração dos votos
+    activate ADM
     ADM->>UEg: Iniciar procedimento de "Apuração"
-    UEg->>UEv: Comandar encerramento e transmissão de boletins
-    Note over UEv: Computa resultados e prepara dados
-    UEv-->>UEg: Enviar boletim de urna (votos totais)
-    UEg->>UEg: Consolidar dados de todas as UEvs
-    UEg-->>ADM: Mensagem de "Apuração concluída"
+    activate UEg
+    deactivate ADM
 
+    Note over UEg: UEg comanda o encerramento em todas as UEvs.
+    UEg->>UEv: Comandar encerramento e transmissão de boletins
+    activate UEv
+    Note over UEv: Computa resultados e prepara dados do boletim.
+    UEv-->>UEg: Enviar boletim de urna (votos totais)
+    deactivate UEv
+    
+    UEg->>UEg: Consolidar dados de todas as UEvs recebidas
+    UEg-->>ADM: Mensagem de "Apuração concluída"
+    deactivate UEg
+
+    %% 2. ADM solicita os relatórios da apuração
+    activate ADM
     ADM->>UEg: Solicitar relatórios
+    activate UEg
+    deactivate ADM
+
     UEg-->>ADM: Exibir relatórios e gráficos
+    deactivate UEg
 
 ````
