@@ -1,49 +1,8 @@
-```mermaid
-stateDiagram-v2
-   
-    direction LR
-    [*] --> Desconectado
+## 1. Diagrama de Estados - Classe ADM
+![Diagrama_Estado_UEg](https://github.com/rapha661/urna_votacao/blob/main/Diagramas_e_Fluxogramas/DiagramaEstadosADM.png)
 
-    Desconectado --> Autenticado: Login válido
+## 2. Diagrama de Estados - Classe UEv
+![Diagrama_Estado_UEg](https://github.com/rapha661/urna_votacao/blob/main/Diagramas_e_Fluxogramas/DiagramaDeEstados_UEV.png)
 
-    Autenticado --> GerenciandoCadastros: ADM clica em "Gerenciar Eleitores/Candidatos"
-    GerenciandoCadastros --> [*]
-
-    Autenticado --> GerenciandoUEvs: ADM clica em "Registrar UEvs"
-    GerenciandoUEvs --> [*]
-
-    Autenticado --> PreparandoVotacao: ADM clica em "Preparar Urnas"
-    PreparandoVotacao --> [*]
-
-    Autenticado --> VerificandoVotos: ADM clica em "Apuração"
-    VerificandoVotos --> [*]
-
-    Autenticado --> Desconectado: Logout
-    Desconectado --> [*]
-```
-```mermaid
-stateDiagram-v2
-    direction TB
-    [*] --> NaoRegistrada
-
-    NaoRegistrada --> Registrada: ADM registra a UEv
-    Registrada --> Preparada: UEg carrega dados
-    Preparada --> Ativa: UEg inicia votação
-
-    state Votacao {
-        [*] --> Votando
-        Votando --> Revisando: Eleitor altera voto
-        Revisando --> Votando: Retorna e confirma
-        Votando --> Finalizada: Último voto confirmado
-        Finalizada --> [*]
-    }
-
-    Ativa --> Votacao
-    Votacao --> Encerrada: UEv exibe "FIM"
-    Encerrada --> ResultadosTransmitidos: UEv envia boletim ao UEg
-    ResultadosTransmitidos --> [*]
-```
-
-## Diagrama UEg
+## 3. Diagrama de Estados - Classe UEg
 ![Diagrama_Estado_UEg](https://github.com/rapha661/urna_votacao/blob/main/Diagramas_e_Fluxogramas/Diagrama_Estado_UEg.png)
-
