@@ -41,6 +41,7 @@ direction LR
         iniciarVotacao()
         validarEleitor(cpf)
         receberDigitos(digitos)
+        votarCandidato()
         confirmarVoto()
         corrigirVoto()
         votarEmBranco()
