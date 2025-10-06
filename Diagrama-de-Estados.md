@@ -42,4 +42,8 @@ stateDiagram-v2
     Votacao --> Encerrada: UEv exibe "FIM"
     Encerrada --> ResultadosTransmitidos: UEv envia boletim ao UEg
     ResultadosTransmitidos --> [*]
+```
+
+## Diagrama UEg
+![Diagrama_Estado_UEg](https://github.com/rapha661/urna_votacao/blob/main/Diagramas_e_Fluxogramas/Diagrama_Estado_UEg.png)
 
