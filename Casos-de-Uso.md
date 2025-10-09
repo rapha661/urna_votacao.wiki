@@ -35,6 +35,7 @@
 | **Descrição** | O ADM registra um novo equipamento de Urna Eletrônica de Votação (UEv) no banco de dados do sistema, criando um identificador único para o hardware. Esta ação é um pré-requisito para a preparação da votação. |
 | **Pré-condições** | O ADM deve estar autenticado no sistema de gerenciamento (UEg). |
 | **Fluxo Principal** | 1. O ADM acessa a função de gerenciamento de hardware/UEvs. <br> 2. O ADM seleciona a opção "Registrar Nova UEv". <br> 3. O sistema solicita informações de identificação do equipamento (ex: número de série). <br> 4. O sistema valida os dados e cria um novo registro para a UEv no banco de dados, atribuindo-lhe um ID de sistema. |
+| **Fluxos Alternativos** | **A. Registro não válido**: Caso os dados inseridos não sejam coerentes com os registrados, o sistema informará ao ADM que o cadastro não foi concluído. |
 | **Ponto de Extensão** | A preparação da urna, incluindo a alocação de eleitores e carga de dados, é tratada pelo caso de uso estendido "Preparação para votação". |
 | **Pós-condições** | O equipamento da UEv está oficialmente registrado na base de dados do sistema e pode ser selecionado para preparação. |
 
