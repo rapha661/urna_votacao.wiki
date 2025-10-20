@@ -65,8 +65,11 @@ B3 --> C1
 B4 --> C2
 B5 --> C1
 
-%% UEg <-> UEv (comunicação direta)
-C1 <-->|"Sincronização de Dados e Comandos"| C2
+%% UEv -> UEg (envio de votos)
+C2 -->|"Envia votos e status"| C1
+
+%% UEg -> UEv (comandos de sincronização)
+C1 -->|"Comandos de preparação e início"| C2
 
 %% UEg -> Banco de Dados
 C1 --> D1
@@ -74,6 +77,3 @@ C1 --> D2
 C1 --> D3
 C1 --> D4
 C1 --> D5
-
-%% UEv -> Banco local (votos temporários)
-C2 --> D4
