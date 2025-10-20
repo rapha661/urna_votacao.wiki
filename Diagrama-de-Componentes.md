@@ -30,7 +30,7 @@ end
 
 %% ===== CAMADA DE SISTEMA =====
 subgraph "💻 Módulos do Sistema"
-    direction TB
+    direction LR
     C1["UEg – Sistema de Gerenciamento"]
     C2["UEv – Urna Eletrônica"]
 end
@@ -65,11 +65,9 @@ B3 --> C1
 B4 --> C2
 B5 --> C1
 
-%% UEv -> UEg (envio de votos)
-C2 -->|"Envia votos e status"| C1
-
-%% UEg -> UEv (comandos de sincronização)
+%% UEv <-> UEg (sem sobreposição)
 C1 -->|"Comandos de preparação e início"| C2
+C2 -.->|"Envia votos e status"| C1
 
 %% UEg -> Banco de Dados
 C1 --> D1
@@ -77,3 +75,6 @@ C1 --> D2
 C1 --> D3
 C1 --> D4
 C1 --> D5
+
+%% Posicionamento visual (Base de Dados à direita)
+C2 -.-> D1
