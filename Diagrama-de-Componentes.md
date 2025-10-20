@@ -2,43 +2,47 @@
 --------------------------------
 
 ```mermaid
-graph TB
+graph LR
 
 %% ===== CAMADA DE INTERFACE =====
-subgraph UI["🎛 Interface com o Usuário"]
-    A1["🧑‍💻 Tela de Login (login.html) <<file>>"]
-    A2a["🧾 Cadastro de Eleitores (cadastroEleitor.html) <<file>>"]
-    A2b["👔 Cadastro de Candidatos (cadastroCandidato.html) <<file>>"]
-    A2c["🖥 Cadastro de UEvs (cadastroUEv.html) <<file>>"]
-    A3["⚙️ Tela de Gerenciamento (gerenciamento.html) <<file>>"]
-    A4["🗳️ Tela de Votação (votacao.html) <<file>>"]
-    A5["📊 Tela de Resultados (relatorios.html) <<file>>"]
+subgraph "🎛 Interface com o Usuário"
+    direction TB
+    A1["🧑‍💻 Tela de Login<br/>(login.html)"]
+    A2a["🧾 Cadastro de Eleitores<br/>(cadastroEleitor.html)"]
+    A2b["👔 Cadastro de Candidatos<br/>(cadastroCandidato.html)"]
+    A2c["🖥 Cadastro de UEvs<br/>(cadastroUEv.html)"]
+    A3["⚙️ Tela de Gerenciamento<br/>(gerenciamento.html)"]
+    A4["🗳️ Tela de Votação<br/>(votacao.html)"]
+    A5["📊 Tela de Resultados<br/>(relatorios.html)"]
 end
 
 %% ===== CAMADA DE LÓGICA DE NEGÓCIO =====
-subgraph LOGICA["⚙️ Lógica de Negócio"]
-    B1["<<component>> ControleLogin"]
-    B2a["<<component>> ControleCadastroEleitor"]
-    B2b["<<component>> ControleCadastroCandidato"]
-    B2c["<<component>> ControleCadastroUEv"]
-    B3["<<component>> ControlePreparacao"]
-    B4["<<component>> ControleVotacao"]
-    B5["<<component>> ControleApuracao"]
+subgraph "⚙️ Lógica de Negócio"
+    direction TB
+    B1["ControleLogin"]
+    B2a["ControleCadastroEleitor"]
+    B2b["ControleCadastroCandidato"]
+    B2c["ControleCadastroUEv"]
+    B3["ControlePreparacao"]
+    B4["ControleVotacao"]
+    B5["ControleApuracao"]
 end
 
 %% ===== CAMADA DE SISTEMA =====
-subgraph SISTEMA["💻 Módulos do Sistema"]
-    C1["<<component>> UEg – Sistema de Gerenciamento"]
-    C2["<<component>> UEv – Urna Eletrônica"]
+subgraph "💻 Módulos do Sistema"
+    direction TB
+    C1["UEg – Sistema de Gerenciamento"]
+    C2["UEv – Urna Eletrônica"]
 end
 
 %% ===== CAMADA DE DADOS =====
-subgraph DADOS["💾 Base de Dados"]
-    D1["<<dbtable>> Eleitores"]
-    D2["<<dbtable>> Candidatos"]
-    D3["<<dbtable>> UEvs"]
-    D4["<<dbtable>> Votos"]
-    D5["<<dbtable>> Resultados"]
+subgraph "💾 Base de Dados"
+    direction TB
+    D1["Eleitores"]
+    D2["Candidatos"]
+    D3["UEvs"]
+    D4["Votos"]
+    D5["Resultados"]
 end
 
 %% ===== RELAÇÕES ENTRE COMPONENTES =====
